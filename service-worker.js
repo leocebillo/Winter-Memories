@@ -1,4 +1,4 @@
-const CACHE = "winter-memories-v1";
+const CACHE = "winter-memories-v2";
 const FILES = ["./","./index.html","./styles.css","./snowglobe.js","./manifest.json","./assets/icon-192.svg","./assets/icon-512.svg"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)));

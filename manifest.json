@@ -1,7 +1,7 @@
 {
-  "name": "Winter Memories — Snow Globe",
+  "name": "Winter Memories \u2014 Snow Globe",
   "short_name": "Snow Globe",
-  "description": "A tiny winter world. Shake, tilt, and wind up its music box.",
+  "description": "A tiny moonlit winter village in a glass snow globe. Shake it, tilt it, and wind up its music box.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -9,7 +9,17 @@
   "background_color": "#172633",
   "theme_color": "#172633",
   "icons": [
-    {"src":"./assets/icon-192.svg","sizes":"192x192","type":"image/svg+xml","purpose":"any"},
-    {"src":"./assets/icon-512.svg","sizes":"512x512","type":"image/svg+xml","purpose":"any"}
+    {
+      "src": "./assets/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
   ]
 }
