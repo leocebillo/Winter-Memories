@@ -110,8 +110,8 @@ motionButton.addEventListener('click',async()=>{
  }catch(err){say(err.message);motionButton.textContent='Try enabling motion again'}
 });
 /* ---- music box ---- */
-let ac=null,out=null,wind=0,keyA=0,keyV=0,ti=0,nextT=0,glow=0,wound=false;const MAXW=60,BEAT=.36;
-function windKey(){audio();wind=Math.min(MAXW,wind+10);keyA+=2.4;wound=true;tick();say('The music box is playing.')}
+let ac=null,out=null,wind=0,keyA=0,keyV=0,keyClick=0,keyClickV=0,ti=0,nextT=0,glow=0,wound=false;const MAXW=60,BEAT=.36;
+function windKey(){audio();wind=Math.min(MAXW,wind+10);keyA+=2.4;keyClickV+=1.35;wound=true;tick();say('The music box is playing.')}
 const TUNE=[[64,.75],[64,.25],[67,2],[64,.75],[64,.25],[67,2],[64,1],[67,1],[72,1],[71,2],[69,.75],[69,.25],[67,2],
 [62,.75],[64,.25],[65,2],[62,.75],[64,.25],[65,2],[62,1],[65,1],[71,1.5],[69,.5],[67,1],[71,1],[72,3],[0,1.5]];
 function audio(){try{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.gain.value=.55;out.connect(ac.destination);
@@ -148,7 +148,7 @@ let tg=gt;if(drag){const k=Math.max(-1,Math.min(1,(drag.x-cx)/R*1.1));tg={x:k,y:
 g.x+=(tg.x-g.x)*.12*dt;g.y+=(tg.y-g.y)*.12*dt;stir*=Math.pow(.988,dt);
 if(wind>0){wind=Math.max(0,wind-dt/60);keyA-=dt/60*.357;
 if(ac&&ac.currentTime>=nextT){const[m,b]=TUNE[ti];ti=(ti+1)%TUNE.length;const tempo=wind<6?.5+wind/12:1;note(m);if(m){puff();if(b>=1.5)note(m-12)}nextT=ac.currentTime+b*BEAT/tempo}}
-glow+=((wind>0?1:0)-glow)*.04*dt;keyV+=(keyA-keyV)*Math.min(1,.25*dt);
+glow+=((wind>0?1:0)-glow)*.04*dt;keyV+=(keyA-keyV)*Math.min(1,.25*dt);keyClickV+=(-keyClick*.24-keyClickV*.72)*dt;keyClick+=keyClickV*dt;
 const sw=.014*stir*dir;
 for(const p of fl){
 if(p.s){if(g.y<.55||stir>.05||Math.abs(g.x)>.45)p.s=0;else continue}
@@ -204,7 +204,7 @@ ctx.strokeStyle='rgba(255,255,255,.5)';ctx.lineWidth=5;ctx.lineCap='round';ctx.b
 /* key */
 const k=kp();ctx.lineWidth=4;ctx.lineCap='round';ctx.strokeStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.arc(k.x,k.y,35,0,6.2832);ctx.stroke();
 if(wind>0){ctx.strokeStyle='#f1cf74';ctx.beginPath();ctx.arc(k.x,k.y,35,-Math.PI/2,-Math.PI/2+6.2832*wind/MAXW);ctx.stroke()}
-ctx.save();ctx.translate(k.x,k.y);ctx.rotate(keyV);ctx.fillStyle='#d9b24f';ctx.strokeStyle='#6b4a14';ctx.lineWidth=1.5;
+ctx.save();ctx.translate(k.x,k.y);ctx.rotate(keyV+keyClick);ctx.fillStyle='#d9b24f';ctx.strokeStyle='#6b4a14';ctx.lineWidth=1.5;
 for(const s of[-1,1]){ctx.beginPath();ctx.ellipse(s*17,0,13,8,0,0,6.2832);ctx.fill();ctx.stroke()}
 ctx.beginPath();ctx.arc(0,0,9,0,6.2832);ctx.fill();ctx.stroke();ctx.fillStyle='#6b4a14';ctx.beginPath();ctx.arc(0,0,3,0,6.2832);ctx.fill();ctx.restore();
 ctx.textAlign='center';ctx.fillStyle=fg;ctx.font='15px Georgia,serif';

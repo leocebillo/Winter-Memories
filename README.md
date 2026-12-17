@@ -1,22 +1,15 @@
 # Winter Memories — refined snow globe
 
-This edition preserves the original Claude canvas artwork and its proportions, while simplifying interaction.
+A self-contained mobile-first canvas snow globe.
 
 ## Interaction
-- Tilt the phone: device orientation changes the simulated gravity vector, so snow drifts toward the low side of the globe.
-- Shake the phone: linear acceleration (or a filtered gravity estimate) detects a shake and adds an impulse to the snow.
-- Turn the little gold key in the wooden base: winds and starts the original synthesized music-box melody. The spring slowly unwinds and the tune stops naturally.
-- Drag or flick the globe if motion sensors are unavailable.
+- Tilt the phone to change the direction of simulated gravity.
+- Shake the phone to send snow swirling.
+- Drag/flick the globe as an alternative to motion sensors.
+- Tap or turn the small golden key in the wooden base. Every tap now triggers a springy, damped mechanical rotation animation and winds the music-box spring.
 
-## iPhone motion setup
-1. Publish the site on HTTPS (GitHub Pages works).
-2. Open the published page in Safari.
-3. Tap **Enable phone motion** once and choose Allow. iOS requires this user gesture.
-4. Tilt or shake the phone while the page is open.
+## Add your own music-box recording
+To use a recording you own or are authorized to use, place an MP3, M4A, or WAV file in this project (for example `assets/revealing-blossoms.mp3`). The next integration step is to wire that local file to the wind-up spring so it starts when the key is turned and stops as the spring runs down. A YouTube link alone does not provide the audio file; obtain the recording from the rights holder or upload your authorized audio file.
 
-On Android and browsers that allow sensor access automatically, motion starts without the permission chip. Browser/device support varies.
-
-## GitHub Pages
-Upload `index.html` to the repository root, then Settings → Pages → Deploy from a branch → `main` → `/ (root)`.
-
-No external libraries, images, or audio files are required.
+## iPhone motion
+Publish over HTTPS (GitHub Pages works), open in Safari, tap **Enable phone motion** if prompted, and allow access. Then tilt or shake the phone while the page is open.
