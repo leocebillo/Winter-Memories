@@ -6,22 +6,63 @@
 <title>Snow Globe</title>
 <meta name="claude:search" content="An interactive snow globe with a wind-up music box. Shake or tilt your phone, or drag the globe, to stir the snow around a little cottage and pines at night. Turn the golden key on the wooden base to wind it and a lullaby plays, slowing as the spring unwinds. Also known as a snowglobe simulator or snow dome toy.">
 <style>
-:root{--bg1:#dbe6f5;--bg2:#9db5da;--fg:#1d2b4a;--btn:rgba(29,43,74,.14);--btnfg:#1d2b4a;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#18284f;--bg2:#070d1d;--fg:#cfdcf5;--btn:rgba(207,220,245,.15);--btnfg:#e6eefc}}
-:root[data-theme="dark"]{--bg1:#18284f;--bg2:#070d1d;--fg:#cfdcf5;--btn:rgba(207,220,245,.15);--btnfg:#e6eefc}
+:root{
+  --bg1:#263d62;--bg2:#0b1428;--fg:#e8edf6;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 html,body{height:100%;margin:0;overflow:hidden}
-body{background:radial-gradient(ellipse at 50% 30%,var(--bg1),var(--bg2));-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;font-family:Georgia,"Times New Roman",serif}
-canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+body{
+  position:relative;
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse at 50% 34%,rgba(88,125,173,.42) 0%,rgba(36,58,91,.22) 34%,transparent 65%),
+    radial-gradient(ellipse at 12% 82%,rgba(84,112,153,.16),transparent 43%),
+    radial-gradient(ellipse at 90% 14%,rgba(104,84,126,.13),transparent 38%),
+    linear-gradient(155deg,#263c60 0%,#172945 42%,#0b1428 100%);
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+  font-family:Georgia,"Times New Roman",serif;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  opacity:.58;
+  background-image:
+    radial-gradient(1px 1px at 7% 16%,#fff 98%,transparent),
+    radial-gradient(1.5px 1.5px at 18% 71%,#d9e7ff 98%,transparent),
+    radial-gradient(1px 1px at 29% 31%,#fff 98%,transparent),
+    radial-gradient(1.5px 1.5px at 43% 11%,#d9e7ff 98%,transparent),
+    radial-gradient(1px 1px at 57% 82%,#fff 98%,transparent),
+    radial-gradient(1.5px 1.5px at 71% 21%,#d9e7ff 98%,transparent),
+    radial-gradient(1px 1px at 83% 63%,#fff 98%,transparent),
+    radial-gradient(1px 1px at 94% 37%,#d9e7ff 98%,transparent);
+  background-size:310px 290px,370px 350px,430px 390px,510px 440px,390px 370px,470px 420px,550px 490px,620px 530px;
+  mask-image:linear-gradient(to bottom,black,transparent 95%);
+}
+body::after{
+  content:"";position:fixed;inset:-12%;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 22% 44%,rgba(109,165,189,.10),transparent 28%),
+    radial-gradient(ellipse at 78% 53%,rgba(157,130,171,.10),transparent 30%),
+    radial-gradient(ellipse at 50% 100%,rgba(4,9,20,.58),transparent 48%);
+  filter:blur(26px);
+}
+canvas{position:fixed;z-index:1;inset:0;width:100%;height:100%;touch-action:none}
 *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
 button,input,canvas{-webkit-user-select:none!important;user-select:none!important}
 button{border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:10px 15px;font:12px Georgia,serif;letter-spacing:.03em;background:rgba(13,27,51,.42);color:#f4ead9;backdrop-filter:blur(12px);min-height:40px}
 button:active{transform:scale(.97)}
 button:focus-visible,canvas:focus-visible{outline:2px solid #f1cf74;outline-offset:3px}
-#motion{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);white-space:nowrap;opacity:.9}
+#motion{
+  position:fixed;z-index:3;left:50%;
+  bottom:calc(18px + env(safe-area-inset-bottom,0px));
+  transform:translateX(-50%);white-space:nowrap;opacity:.9;
+  box-shadow:0 8px 28px rgba(0,0,0,.24);
+}
 #motion[hidden]{display:none}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}@media (prefers-reduced-motion:reduce){button:active{transform:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){button:active{transform:none}}
 </style>
 </head>
 <body>
@@ -166,6 +207,13 @@ for(let k=0;k<3;k++){const w=(.15-.03*k)*u,b=by-.035*u-k*.07*u;ctx.fillStyle='#1
 ctx.fillStyle='#eef4ff';ctx.beginPath();ctx.moveTo(cx+x*R-w*.35,b-.07*u);ctx.lineTo(cx+x*R+w*.35,b-.07*u);ctx.lineTo(cx+x*R,b-.11*u);ctx.fill()}}
 function draw(){
 ctx.clearRect(0,0,W,H);
+// A few slow, distant snow motes give the space around the glass some depth.
+for(let i=0;i<24;i++){
+ const sx=((i*173.7+Math.sin(t*.12+i)*16)%W+W)%W;
+ const sy=((i*97.3+t*(5+(i%4)*2))%(H+30))-15;
+ ctx.fillStyle=`rgba(225,237,255,${.10+(i%4)*.035})`;
+ ctx.beginPath();ctx.arc(sx,sy,.65+(i%3)*.35,0,6.2832);ctx.fill();
+}
 let gg=ctx.createRadialGradient(cx,cy,R*.9,cx,cy,R*1.9);gg.addColorStop(0,`rgba(140,180,255,${.22+.2*glow})`);gg.addColorStop(1,'rgba(140,180,255,0)');ctx.fillStyle=gg;ctx.fillRect(0,0,W,H);
 ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(cx,cy+1.42*R,.95*R,.09*R,0,0,6.2832);ctx.fill();
 ctx.save();ctx.beginPath();ctx.arc(cx,cy,R,0,6.2832);ctx.clip();
