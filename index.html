@@ -151,8 +151,11 @@ motionButton.addEventListener('click',async()=>{
  }catch(err){say(err.message);motionButton.textContent='Try enabling motion again'}
 });
 /* ---- music box ---- */
-let ac=null,out=null,wind=0,keyA=0,keyV=0,keyClick=0,keyClickV=0,ti=0,nextT=0,glow=0,wound=false;const MAXW=60,BEAT=.36;
-function windKey(){audio();wind=Math.min(MAXW,wind+10);keyA+=2.4;keyClickV+=1.35;wound=true;tick();say('The music box is playing.')}
+let ac=null,out=null,wind=0,keyA=0,keyV=0,keyClick=0,keyClickV=0,ti=0,nextT=0,glow=0,wound=false;const MAXW=210,BEAT=.36;
+const musicTrack=new Audio('assets/revealing-blossoms.m4a');musicTrack.preload='auto';musicTrack.loop=false;musicTrack.volume=.78;
+function startMusic(){musicTrack.play().catch(()=>say('Tap the golden key again to start the music.'))}
+function stopMusic(){musicTrack.pause()}
+function windKey(){audio();wind=Math.min(MAXW,wind+50);keyA+=2.4;keyClickV+=1.35;wound=true;startMusic();tick();say('Revealing Blossoms is playing.')}
 const TUNE=[[64,.75],[64,.25],[67,2],[64,.75],[64,.25],[67,2],[64,1],[67,1],[72,1],[71,2],[69,.75],[69,.25],[67,2],
 [62,.75],[64,.25],[65,2],[62,.75],[64,.25],[65,2],[62,1],[65,1],[71,1.5],[69,.5],[67,1],[71,1],[72,3],[0,1.5]];
 function audio(){try{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.gain.value=.55;out.connect(ac.destination);
@@ -165,6 +168,8 @@ function tick(){if(!ac)return;const t0=ac.currentTime,o=ac.createOscillator(),v=
 v.gain.setValueAtTime(.04,t0);v.gain.exponentialRampToValueAtTime(.0001,t0+.03);o.connect(v);v.connect(out);o.start(t0);o.stop(t0+.04)}
 function puff(){for(let i=0;i<16;i++){const f=fl[Math.random()*N|0];f.s=0;f.vy-=.004*Math.random();f.vx+=(Math.random()-.5)*.006}stir=Math.min(1,stir+.03)}
 
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopMusic()});
+
 /* ---- input ---- */
 const kp=()=>({x:cx,y:cy+.8*R+.3*R});
 let mode=null,lastAng=0,moved=0,lp=null,clickAcc=0;
@@ -176,7 +181,7 @@ if(dk<Math.max(48,R*.12)){audio();mode='key';lastAng=Math.atan2(e.clientY-k.y,e.
 else if(Math.hypot(e.clientX-cx,e.clientY-cy)<R*1.05){mode='globe';drag={x:e.clientX,y:e.clientY};lp={x:e.clientX,y:e.clientY,t:e.timeStamp}}});
 cv.addEventListener('pointermove',e=>{
 if(mode==='key'){const k=kp(),a=Math.atan2(e.clientY-k.y,e.clientX-k.x);let d=a-lastAng;if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;lastAng=a;
-if(d>0){const add=Math.min(d,.5);moved+=add;keyA+=add;wind=Math.min(MAXW,wind+add*2.8);wound=true;clickAcc+=add;if(clickAcc>.45){clickAcc=0;tick()}}}
+if(d>0){const add=Math.min(d,.5);moved+=add;keyA+=add;wind=Math.min(MAXW,wind+add*2.8);wound=true;startMusic();clickAcc+=add;if(clickAcc>.45){clickAcc=0;tick()}}}
 else if(mode==='globe'){drag.x=e.clientX;drag.y=e.clientY;const dt=Math.max(1,e.timeStamp-lp.t),sp=Math.hypot(e.clientX-lp.x,e.clientY-lp.y)/dt;
 if(sp>.6)shake(Math.min(.06,sp*.015));lp={x:e.clientX,y:e.clientY,t:e.timeStamp}}});
 const up=()=>{if(mode==='key'&&moved<.3){windKey()}mode=null;drag=null};
@@ -187,8 +192,9 @@ const K=.0032;
 function update(dt){
 let tg=gt;if(drag){const k=Math.max(-1,Math.min(1,(drag.x-cx)/R*1.1));tg={x:k,y:Math.sqrt(1-k*k)}}else if(!motionOn)tg={x:0,y:1};
 g.x+=(tg.x-g.x)*.12*dt;g.y+=(tg.y-g.y)*.12*dt;stir*=Math.pow(.988,dt);
-if(wind>0){wind=Math.max(0,wind-dt/60);keyA-=dt/60*.357;
-if(ac&&ac.currentTime>=nextT){const[m,b]=TUNE[ti];ti=(ti+1)%TUNE.length;const tempo=wind<6?.5+wind/12:1;note(m);if(m){puff();if(b>=1.5)note(m-12)}nextT=ac.currentTime+b*BEAT/tempo}}
+if(wind>0){wind=Math.max(0,wind-dt/60);keyA-=dt/60*(2.4/50);
+if(musicTrack.paused&&!musicTrack.ended)startMusic();
+if(wind===0)stopMusic()}
 glow+=((wind>0?1:0)-glow)*.04*dt;keyV+=(keyA-keyV)*Math.min(1,.25*dt);keyClickV+=(-keyClick*.24-keyClickV*.72)*dt;keyClick+=keyClickV*dt;
 const sw=.014*stir*dir;
 for(const p of fl){
