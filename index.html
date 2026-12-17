@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#172633">
+  <meta name="description" content="A tiny winter world in a snow globe. Shake, tilt, and wind up its music box.">
+  <title>Winter Memories — Snow Globe</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./assets/icon-192.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark" aria-hidden="true">❄</div>
+      <div>
+        <p class="eyebrow">A LITTLE WORLD OF WONDER</p>
+        <h1>Winter Memories</h1>
+      </div>
+      <button class="icon-button" id="installButton" hidden aria-label="Install app" title="Install app">＋</button>
+    </header>
+
+    <section class="intro">
+      <p>Somewhere, it's always snowing.</p>
+      <span id="statusText" role="status" aria-live="polite">A quiet winter evening</span>
+    </section>
+
+    <section class="globe-wrap" aria-label="Interactive snow globe">
+      <div class="globe" id="globe">
+        <canvas id="snowCanvas" width="720" height="720" aria-label="Snow globe with a tiny winter village"></canvas>
+        <div class="glass-shine shine-one"></div>
+        <div class="glass-shine shine-two"></div>
+        <div class="globe-rim"></div>
+      </div>
+      <div class="base">
+        <div class="base-band"></div>
+        <span>WINTER MEMORIES</span>
+        <div class="base-engraving">✧ &nbsp; EST. FOREVER &nbsp; ✧</div>
+      </div>
+    </section>
+
+    <section class="quick-actions" aria-label="Snow globe controls">
+      <button class="action-button primary" id="shakeButton"><span>❄</span> Shake</button>
+      <button class="action-button" id="snowButton"><span>✧</span> Snowfall</button>
+      <button class="action-button" id="resetButton"><span>↺</span> Reset</button>
+    </section>
+
+    <section class="control-card">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE WEATHER</p><h2>Snowfall</h2></div>
+        <span class="value-pill" id="densityValue">Gentle</span>
+      </div>
+      <input id="density" type="range" min="1" max="5" value="2" aria-label="Snowfall intensity">
+      <div class="range-labels"><span>Soft flurries</span><span>Snowstorm</span></div>
+      <div class="accumulation">
+        <div class="accumulation-label"><span>Snow gathered</span><strong id="snowAmount">0%</strong></div>
+        <div class="progress"><span id="snowProgress"></span></div>
+      </div>
+    </section>
+
+    <section class="control-card music-card">
+      <div class="section-heading">
+        <div><p class="eyebrow">A TINY MECHANISM</p><h2>Wind-up music box</h2></div>
+        <div class="music-symbol" aria-hidden="true">♫</div>
+      </div>
+      <p class="card-copy">Give the little spring a few turns, then let the melody play.</p>
+      <div class="spring-row">
+        <div class="spring-meter"><div class="progress"><span id="springProgress"></span></div><small id="springLabel">Spring unwound</small></div>
+        <button class="small-button" id="windButton">↻ Wind up</button>
+      </div>
+      <div class="music-actions">
+        <button class="action-button primary" id="playButton" disabled>▶ Play melody</button>
+        <button class="action-button" id="stopButton" disabled>■ Stop</button>
+      </div>
+      <p class="music-note" id="musicStatus" aria-live="polite">Original music-box melody · audio starts when you press play</p>
+    </section>
+
+    <details class="control-card settings-card">
+      <summary><span><span class="eyebrow">MAKE IT YOURS</span><strong>Globe settings</strong></span><span class="chevron">⌄</span></summary>
+      <label class="toggle-row">Ballerina <input type="checkbox" id="ballerinaToggle" checked><span class="switch"></span></label>
+      <label class="toggle-row">Moon and stars <input type="checkbox" id="nightToggle" checked><span class="switch"></span></label>
+      <label class="toggle-row">Glass reflections <input type="checkbox" id="glassToggle" checked><span class="switch"></span></label>
+      <button class="action-button full-width" id="motionButton">↗ Enable device tilt</button>
+      <p class="settings-note">Device motion is optional. If your browser doesn't support it, drag across the globe to tilt the snow.</p>
+    </details>
+
+    <footer>
+      <p>Made for slow moments and snowy days.</p>
+      <button id="shareButton" class="text-button">Share this little world ↗</button>
+    </footer>
+  </main>
+  <script src="./snowglobe.js" defer></script>
+</body>
+</html>
